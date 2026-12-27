@@ -2,7 +2,7 @@ import Image from "next/image";
 import BrandMark from "./brand-mark";
 import Illustration, { ArrowIcon } from "./illustration";
 import OrderPicker from "./order-picker";
-import { formatPrice, INSTAGRAM_URL, orderUrl, PICKUP_LOCATION, PRICE, SITE_URL } from "@/lib/config";
+import { formatPrice, INSTAGRAM_URL, orderUrl, PICKUP_LOCATION, PICKUP_MAP_URL, PRICE, SITE_URL } from "@/lib/config";
 
 const uses = [
   { name: "Kopi susu", description: "Untuk pemanis kopi favoritmu.", icon: "coffee" },
@@ -18,7 +18,7 @@ const faq = [
   ["Berapa harganya?", PRICE === null ? "Harga per botol belum diisi." : `Harga satu botol Arenco 500 ml adalah ${formatPrice(PRICE)}.`],
   ["Bagaimana cara menyimpannya?", "Simpan di kulkas, terutama setelah botol dibuka."],
   ["Bagaimana cara pesan?", "Pilih jumlah botol di bagian pesan, lalu hubungi Arenco lewat WhatsApp."],
-  ["Di mana bisa ambil pesanan?", PICKUP_LOCATION ? `Area pickup Arenco saat ini di ${PICKUP_LOCATION}. Tanyakan titik temu lewat WhatsApp.` : "Lokasi pengambilan Arenco belum diisi. Tanyakan lewat WhatsApp."],
+  ["Di mana bisa ambil pesanan?", PICKUP_LOCATION ? `Area pickup Arenco saat ini di ${PICKUP_LOCATION}. ${PICKUP_MAP_URL ? "Lihat titik temu di tautan peta pada bagian pesan." : "Tanyakan titik temu lewat WhatsApp."}` : "Lokasi pengambilan Arenco belum diisi. Tanyakan lewat WhatsApp."],
 ];
 
 export default function Home() {
@@ -118,7 +118,8 @@ export default function Home() {
             <h3>Ringkasan pesanan</h3>
             <p className="order-product">Arenco · 500 ml</p>
             <OrderPicker />
-            <p className="pickup"><strong>Area pickup</strong><br />{pickup}{PICKUP_LOCATION && " · Tanyakan titik temu lewat WhatsApp."}</p>
+            <p className="pickup"><strong>Area pickup</strong><br />{pickup}
+              {PICKUP_MAP_URL ? <> · <a className="map-link" href={PICKUP_MAP_URL} target="_blank" rel="noopener noreferrer">Lihat titik di Google Maps <ArrowIcon /></a></> : PICKUP_LOCATION && " · Tanyakan titik temu lewat WhatsApp."}</p>
           </div>
         </section>
       </main>
