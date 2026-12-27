@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/config";
+import { SITE_TITLE, SITE_DESCRIPTION } from "@/lib/seo";
 import "./globals.css";
 
 const sans = localFont({
@@ -12,16 +13,23 @@ const sans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Arenco | Gula aren cair homemade",
-  description: "Kenali gula aren cair homemade Arenco dalam botol 500 ml. Lihat kegunaan, cara simpan, dan pesan lewat WhatsApp.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL), alternates: { canonical: SITE_URL } } : {}),
   openGraph: {
-    title: "Arenco | Gula aren cair homemade",
-    description: "Gula aren cair homemade Arenco dalam botol 500 ml. Pesan lewat WhatsApp.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "Arenco",
     type: "website",
     locale: "id_ID",
     ...(SITE_URL ? { url: SITE_URL } : {}),
     ...(SITE_URL ? { images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Arenco, gula aren cair homemade" }] } : {}),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    ...(SITE_URL ? { images: [new URL("/og.jpg", SITE_URL).toString()] } : {}),
   },
 };
 

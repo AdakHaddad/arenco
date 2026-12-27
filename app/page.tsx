@@ -2,7 +2,8 @@ import Image from "next/image";
 import BrandMark from "./brand-mark";
 import Illustration, { ArrowIcon } from "./illustration";
 import OrderPicker from "./order-picker";
-import { formatPrice, INSTAGRAM_URL, orderUrl, PICKUP_LOCATION, PICKUP_MAP_URL, PRICE, SITE_URL } from "@/lib/config";
+import { formatPrice, INSTAGRAM_URL, orderUrl, PICKUP_LOCATION, PICKUP_MAP_URL, PRICE } from "@/lib/config";
+import { faq, structuredData } from "@/lib/seo";
 
 const uses = [
   { name: "Kopi susu", description: "Untuk pemanis kopi favoritmu.", icon: "coffee" },
@@ -12,25 +13,8 @@ const uses = [
 ] as const;
 
 const pickup = PICKUP_LOCATION ?? "Lokasi dan kota belum diisi.";
-const faq = [
-  ["Apa itu Arenco?", "Arenco adalah gula aren cair homemade dalam botol."],
-  ["Berapa ukuran botolnya?", "Satu botol Arenco berisi 500 ml."],
-  ["Berapa harganya?", PRICE === null ? "Harga per botol belum diisi." : `Harga satu botol Arenco 500 ml adalah ${formatPrice(PRICE)}.`],
-  ["Bagaimana cara menyimpannya?", "Simpan di kulkas, terutama setelah botol dibuka."],
-  ["Bagaimana cara pesan?", "Pilih jumlah botol di bagian pesan, lalu hubungi Arenco lewat WhatsApp."],
-  ["Di mana bisa ambil pesanan?", PICKUP_LOCATION ? `Area pickup Arenco saat ini di ${PICKUP_LOCATION}. ${PICKUP_MAP_URL ? "Lihat titik temu di tautan peta pada bagian pesan." : "Tanyakan titik temu lewat WhatsApp."}` : "Lokasi pengambilan Arenco belum diisi. Tanyakan lewat WhatsApp."],
-];
-
 export default function Home() {
-  const product = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: "Arenco Gula Aren Cair Homemade 500 ml",
-    brand: { "@type": "Brand", name: "Arenco", sameAs: INSTAGRAM_URL },
-    description: "Gula aren cair homemade Arenco dalam botol 500 ml.",
-    ...(SITE_URL ? { image: new URL("/og.jpg", SITE_URL).toString(), url: SITE_URL } : {}),
-    ...(PRICE !== null ? { offers: { "@type": "Offer", priceCurrency: "IDR", price: PRICE } } : {}),
-  };
+  const data = structuredData();
 
   return (
     <>
@@ -50,7 +34,7 @@ export default function Home() {
         <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-intro">
             <h1 id="hero-title">Gula aren cair <span>homemade.</span></h1>
-            <p className="hero-description">Kenalan dengan Arenco, gula aren cair dalam botol 500 ml untuk minuman, camilan, dan masakan sehari-hari.</p>
+            <p className="hero-description">Arenco menyediakan gula aren cair homemade dalam botol 500 ml untuk minuman, camilan, dan masakan. Pickup di Sleman.</p>
           </div>
           <div className="hero-visual">
             <Image src="/gula-aren-sebelum-dikemas.webp" alt="Gula aren cair di panci dengan botol kosong sebelum pengemasan" width={760} height={722} priority className="product-photo" />
@@ -67,7 +51,7 @@ export default function Home() {
         <section id="kegunaan" className="uses-section">
           <div className="wrap">
             <div className="section-heading">
-              <h2>Enak dipakai untuk apa saja?</h2>
+              <h2>Kegunaan gula aren cair</h2>
               <p>Tambahkan gula aren cair Arenco ke menu sehari-hari.</p>
             </div>
             <div className="uses-grid">
@@ -98,7 +82,7 @@ export default function Home() {
         <section id="faq" className="faq-section">
           <div className="wrap">
             <div className="section-heading">
-              <h2>Pertanyaan yang sering ditanya</h2>
+              <h2>FAQ gula aren cair Arenco</h2>
             </div>
             <div className="faq-grid">
               {faq.map(([question, answer]) => (
@@ -110,7 +94,6 @@ export default function Home() {
 
         <section id="pesan" className="order-section wrap">
           <div className="order-intro">
-            <p className="eyebrow"><span className="eyebrow-line" /> PESAN AR مENCO</p>
             <h2>Pesan gula aren cair</h2>
             <p>Pilih jumlah botol 500 ml, lalu lanjutkan pesanan lewat WhatsApp.</p>
           </div>
@@ -133,7 +116,7 @@ export default function Home() {
           </a>
         </div>
       </footer>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
     </>
   );
 }

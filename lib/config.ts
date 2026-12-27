@@ -8,7 +8,7 @@ export const PICKUP_COORDINATES: string | null = "-7.7434842165355215, 110.39361
 export const PICKUP_MAP_URL = PICKUP_COORDINATES
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PICKUP_COORDINATES)}`
   : null;
-export const SITE_URL: string | null = "https://arenco.netlify.app";
+export const SITE_URL: string | null = "https://arenco.netlify.app/";
 export const INSTAGRAM_URL = "https://www.instagram.com/arenco.aren/";
 
 export function formatPrice(amount: number) {

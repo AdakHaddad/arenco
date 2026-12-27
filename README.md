@@ -34,3 +34,16 @@ The brand mark is adapted from the supplied standalone logo.
 
 The local typeface is a subset of Ubuntu Sans, renamed Arenco Sans.
 Its license is included in `app/fonts/LICENSE.txt`.
+
+## Search visibility
+
+The exported page includes canonical and social metadata, connected
+Organization, WebSite, WebPage, Product and FAQPage JSON-LD, and visible
+Indonesian answers. The FAQ markup mirrors the page content. Google limits
+FAQ rich results to certain authoritative government and health sites.
+
+After publishing, verify the domain in Google Search Console and Bing
+Webmaster Tools, submit `https://arenco.netlify.app/sitemap.xml`, and inspect
+the homepage URL. Keep the price and pickup details current in
+`lib/config.ts` and rebuild after changes. Search rankings and AI citations
+are not guaranteed.
