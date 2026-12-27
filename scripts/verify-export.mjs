@@ -11,7 +11,7 @@ for (const text of [
   "Masakan", "Tester gratis", "Simpan di kulkas", "Apa itu Arenco?",
   "Berapa ukuran botolnya?", "Berapa harganya?", "Bagaimana cara menyimpannya?",
   "Bagaimana cara pesan?", "Di mana bisa ambil pesanan?", "Ringkasan pesanan",
-  "Jumlah botol", "Lokasi pickup",
+  "Jumlah botol", "Area pickup",
 ]) assert.ok(content.includes(text), `Missing prerendered text: ${text}`);
 
 const product = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "null");

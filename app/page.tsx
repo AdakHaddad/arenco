@@ -18,7 +18,7 @@ const faq = [
   ["Berapa harganya?", PRICE === null ? "Harga per botol belum diisi." : `Harga satu botol Arenco 500 ml adalah ${formatPrice(PRICE)}.`],
   ["Bagaimana cara menyimpannya?", "Simpan di kulkas, terutama setelah botol dibuka."],
   ["Bagaimana cara pesan?", "Pilih jumlah botol di bagian pesan, lalu hubungi Arenco lewat WhatsApp."],
-  ["Di mana bisa ambil pesanan?", PICKUP_LOCATION ? `Pesanan Arenco bisa diambil di ${PICKUP_LOCATION}.` : "Lokasi pengambilan Arenco belum diisi. Tanyakan lewat WhatsApp."],
+  ["Di mana bisa ambil pesanan?", PICKUP_LOCATION ? `Area pickup Arenco saat ini di ${PICKUP_LOCATION}. Tanyakan titik temu lewat WhatsApp.` : "Lokasi pengambilan Arenco belum diisi. Tanyakan lewat WhatsApp."],
 ];
 
 export default function Home() {
@@ -118,7 +118,7 @@ export default function Home() {
             <h3>Ringkasan pesanan</h3>
             <p className="order-product">Arenco · 500 ml</p>
             <OrderPicker />
-            <p className="pickup"><strong>Lokasi pickup</strong><br />{pickup}</p>
+            <p className="pickup"><strong>Area pickup</strong><br />{pickup}{PICKUP_LOCATION && " · Tanyakan titik temu lewat WhatsApp."}</p>
           </div>
         </section>
       </main>
