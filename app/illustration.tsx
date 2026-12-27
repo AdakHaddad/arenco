@@ -30,3 +30,11 @@ export default function Illustration({ name }: { name: IllustrationName }) {
     </svg>
   );
 }
+
+export function ArrowIcon() {
+  return (
+    <svg className="arrow-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 15 15 5M6 5h9v9" />
+    </svg>
+  );
+}

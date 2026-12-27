@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     ...(SITE_URL ? { url: SITE_URL } : {}),
-    ...(SITE_URL ? { images: [{ url: "/og.png", width: 1200, height: 630, alt: "Arenco, gula aren cair homemade" }] } : {}),
+    ...(SITE_URL ? { images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Arenco, gula aren cair homemade" }] } : {}),
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={sans.variable}>
-      {!SITE_URL && <head><meta property="og:image" content="/og.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Arenco, gula aren cair homemade" /></head>}
+      {!SITE_URL && <head><meta property="og:image" content="/og.jpg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Arenco, gula aren cair homemade" /></head>}
       <body>{children}</body>
     </html>
   );

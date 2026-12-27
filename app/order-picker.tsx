@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowIcon } from "./illustration";
 import { formatPrice, orderUrl, PRICE } from "@/lib/config";
 
 export default function OrderPicker() {
@@ -21,7 +22,7 @@ export default function OrderPicker() {
         <strong>{PRICE === null ? "Harga belum diisi" : formatPrice(PRICE * quantity)}</strong>
       </div>
       <a className="button button-green order-link" href={orderUrl(quantity)} target="_blank" rel="noopener noreferrer">
-        Pesan via WhatsApp <span aria-hidden="true">↗</span>
+        Pesan via WhatsApp <ArrowIcon />
       </a>
     </div>
   );

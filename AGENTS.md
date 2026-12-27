@@ -45,7 +45,7 @@ Open `https://wa.me/6289654630320?text=<encoded message>` with:
 "Halo Arenco, saya mau pesan <qty> botol 500 ml."
 
 ## Design
-- Original identity: a syrup drop with an aren palm leaf, and "arenco" in rounded lowercase.
+- Use the supplied standalone palm mark with "arenco" in rounded lowercase.
 - Do not imitate the logo, colors or wordmark of Aramco or any other company.
 - Colors: deep brown `#3B1F10`, palm green `#2F5D3A`, gold `#D89B2B`, off-white `#FBF8F2`.
 - Type: one rounded sans family with a system fallback.

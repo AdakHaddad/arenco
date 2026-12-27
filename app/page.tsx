@@ -1,6 +1,6 @@
 import Image from "next/image";
 import BrandMark from "./brand-mark";
-import Illustration from "./illustration";
+import Illustration, { ArrowIcon } from "./illustration";
 import OrderPicker from "./order-picker";
 import { formatPrice, orderUrl, PICKUP_LOCATION, PRICE, SITE_URL } from "@/lib/config";
 
@@ -28,7 +28,7 @@ export default function Home() {
     name: "Arenco Gula Aren Cair Homemade 500 ml",
     brand: { "@type": "Brand", name: "Arenco" },
     description: "Gula aren cair homemade Arenco dalam botol 500 ml.",
-    ...(SITE_URL ? { image: new URL("/og.png", SITE_URL).toString(), url: SITE_URL } : {}),
+    ...(SITE_URL ? { image: new URL("/og.jpg", SITE_URL).toString(), url: SITE_URL } : {}),
     ...(PRICE !== null ? { offers: { "@type": "Offer", priceCurrency: "IDR", price: PRICE } } : {}),
   };
 
@@ -42,26 +42,24 @@ export default function Home() {
             <a href="#penyimpanan">Cara simpan</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <a className="header-order" href="#pesan">Pesan <span aria-hidden="true">↗</span></a>
+          <a className="header-order" href="#pesan">Pesan <ArrowIcon /></a>
         </div>
       </header>
 
       <main id="awal">
         <section className="hero wrap" aria-labelledby="hero-title">
           <div className="hero-intro">
-            <p className="eyebrow"><span className="eyebrow-line" /> GULA AREN · 500 ML</p>
             <h1 id="hero-title">Gula aren cair <span>homemade.</span></h1>
             <p className="hero-description">Kenalan dengan Arenco, gula aren cair dalam botol 500 ml untuk minuman, camilan, dan masakan sehari-hari.</p>
           </div>
           <div className="hero-visual">
-            <div className="visual-top"><span>AREN CAIR</span><span>500 ML</span></div>
-            <Image src="/bottle-illustration.svg" alt="Ilustrasi sementara botol gula aren cair Arenco" width={600} height={520} priority className="bottle-image" />
-            <p className="visual-caption">Ilustrasi botol · foto produk menyusul</p>
+            <Image src="/gula-aren-sebelum-dikemas.webp" alt="Gula aren cair di panci dengan botol kosong sebelum pengemasan" width={760} height={722} priority className="product-photo" />
+            <p className="visual-caption">Gula aren cair sebelum dikemas · foto botol isi menyusul</p>
           </div>
           <div className="hero-buy">
             <div className="hero-price"><strong>{PRICE === null ? "Harga belum diisi" : formatPrice(PRICE)}</strong><span> / botol</span></div>
             <a className="button button-green" href={orderUrl(1)} target="_blank" rel="noopener noreferrer">
-              <Illustration name="whatsapp" /> Pesan via WhatsApp <span aria-hidden="true">↗</span>
+              <Illustration name="whatsapp" /> Pesan via WhatsApp <ArrowIcon />
             </a>
           </div>
         </section>
@@ -69,7 +67,6 @@ export default function Home() {
         <section id="kegunaan" className="uses-section">
           <div className="wrap">
             <div className="section-heading">
-              <p className="eyebrow"><span className="eyebrow-line" /> KEGUNAAN</p>
               <h2>Enak dipakai untuk apa saja?</h2>
               <p>Tambahkan gula aren cair Arenco ke menu sehari-hari.</p>
             </div>
@@ -88,12 +85,12 @@ export default function Home() {
         <section className="care-section wrap" aria-label="Tester dan penyimpanan">
           <article className="care-card tester">
             <div className="care-icon"><Illustration name="spoon" /></div>
-            <div><p className="small-label">COBA DULU</p><h2>Tester gratis</h2>
+            <div><h2>Tester gratis</h2>
               <p>Ingin coba sebelum beli? Cicipi satu sendok saat bertemu di lokasi pickup atau saat COD.</p></div>
           </article>
           <article id="penyimpanan" className="care-card storage">
             <div className="care-icon"><Illustration name="fridge" /></div>
-            <div><p className="small-label">CARA SIMPAN</p><h2>Simpan di kulkas</h2>
+            <div><h2>Simpan di kulkas</h2>
               <p>Simpan gula aren cair Arenco di kulkas, terutama setelah botol dibuka.</p></div>
           </article>
         </section>
@@ -101,7 +98,6 @@ export default function Home() {
         <section id="faq" className="faq-section">
           <div className="wrap">
             <div className="section-heading">
-              <p className="eyebrow"><span className="eyebrow-line" /> FAQ</p>
               <h2>Pertanyaan yang sering ditanya</h2>
             </div>
             <div className="faq-grid">
