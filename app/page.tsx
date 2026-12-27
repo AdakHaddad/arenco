@@ -2,7 +2,7 @@ import Image from "next/image";
 import BrandMark from "./brand-mark";
 import Illustration, { ArrowIcon } from "./illustration";
 import OrderPicker from "./order-picker";
-import { formatPrice, orderUrl, PICKUP_LOCATION, PRICE, SITE_URL } from "@/lib/config";
+import { formatPrice, INSTAGRAM_URL, orderUrl, PICKUP_LOCATION, PRICE, SITE_URL } from "@/lib/config";
 
 const uses = [
   { name: "Kopi susu", description: "Untuk pemanis kopi favoritmu.", icon: "coffee" },
@@ -26,7 +26,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "Product",
     name: "Arenco Gula Aren Cair Homemade 500 ml",
-    brand: { "@type": "Brand", name: "Arenco" },
+    brand: { "@type": "Brand", name: "Arenco", sameAs: INSTAGRAM_URL },
     description: "Gula aren cair homemade Arenco dalam botol 500 ml.",
     ...(SITE_URL ? { image: new URL("/og.jpg", SITE_URL).toString(), url: SITE_URL } : {}),
     ...(PRICE !== null ? { offers: { "@type": "Offer", priceCurrency: "IDR", price: PRICE } } : {}),
@@ -126,7 +126,10 @@ export default function Home() {
       <footer className="site-footer">
         <div className="wrap footer-inner">
           <a className="brand" href="#awal"><BrandMark /><span>arenco</span></a>
-          <p>{SITE_URL ? "Gula aren cair homemade" : "Alamat situs belum diisi."}</p>
+          <a className="instagram-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @arenco.aren <ArrowIcon />
+          </a>
         </div>
       </footer>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(product).replace(/</g, "\\u003c") }} />

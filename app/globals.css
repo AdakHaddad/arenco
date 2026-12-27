@@ -186,3 +186,7 @@ h1 span { display: block; color: var(--green); }
 }
 
 ::selection { color: #fff; background: var(--green); }
+
+.instagram-link { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-weight: 600; }
+.instagram-link > svg:first-child { width: 20px; height: 20px; }
+.instagram-link:hover { text-decoration: underline; text-underline-offset: 3px; }

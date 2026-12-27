@@ -1,8 +1,10 @@
 // Fill in these values before publishing.
-export const PRICE: number | null = null;
+// Provisional price per 500 ml bottle.
+export const PRICE: number | null = 30000;
 export const WHATSAPP_NUMBER = "6289654630320";
 export const PICKUP_LOCATION: string | null = null;
-export const SITE_URL: string | null = null;
+export const SITE_URL: string | null = "https://arenco.netlify.app";
+export const INSTAGRAM_URL = "https://www.instagram.com/arenco.aren/";
 
 export function formatPrice(amount: number) {
   return new Intl.NumberFormat("id-ID", {
